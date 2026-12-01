@@ -1,1 +1,1 @@
-camunda-orchestration-sdk
+camunda-orchestration-sdk>=10.4.5,<11
