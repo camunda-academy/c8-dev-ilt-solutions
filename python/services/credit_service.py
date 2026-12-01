@@ -12,4 +12,5 @@ def deduct_credit(customer_id: str, amount: float) -> float:
     Deducts the customer's available credit from the total amount due.
     """
     open_amount = amount - float(get_customer_credit(customer_id))
-    return open_amount
+    # The credit may exceed the amount: nothing is left to pay then.
+    return max(open_amount, 0.0)
