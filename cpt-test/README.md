@@ -161,6 +161,6 @@ Branch names with a suffix, such as `exercise-07-connector`, run the same test c
 
 ## Current version constraint
 
-The scenario replay API used by these tests currently depends on CPT `8.10.8`, and the
+The scenario replay API used by these tests currently depends on CPT `8.10.12`, and the
 Docker runtime image is intentionally pinned to the same version in the scripts. If that version is
 changed, client and runtime must stay aligned.

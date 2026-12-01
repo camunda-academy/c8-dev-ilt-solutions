@@ -161,7 +161,7 @@ jobs:
       - uses: actions/setup-dotnet@v5
         if: steps.detect.outputs.run_csharp == 'true'
         with:
-          dotnet-version: "8.0.x"
+          dotnet-version: "10.0.x"
 
       # Per-language dependency caches — see cpt-test/README.md's cost notes; these are the
       # dominant cost lever. Cache keys are best-effort (lockfiles may not exist on every

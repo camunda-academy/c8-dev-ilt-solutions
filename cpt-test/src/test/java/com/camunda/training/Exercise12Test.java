@@ -394,6 +394,7 @@ class Exercise12Test {
             .jobType(FETCH_PRODUCT_INFO_JOB_TYPE)
             .maxJobsToActivate(1)
             .timeout(Duration.ofSeconds(60))
+            .requestTimeout(Duration.ofSeconds(30))
             .send()
             .join()
             .getJobs()

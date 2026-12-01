@@ -21,7 +21,7 @@
 #
 set -euo pipefail
 
-IMAGE="camunda/camunda:8.10.8"
+IMAGE="camunda/camunda:8.10.12"
 NAME="cpt-camunda"
 
 if [[ "${1:-start}" == "stop" ]]; then
@@ -43,7 +43,20 @@ echo "Leave this running. In another terminal, start ONE worker implementation,"
 echo "then run:  mvn test -Dtest=Exercise05Test -Dlang=<python|csharp|js>"
 echo
 
-exec docker run --rm --name "${NAME}" \
+# Secret store for camunda.secrets.* references (8.10): a file store with one file per secret.
+# The tests stub the connectors, so the values only have to exist. They are placeholders, not
+# real credentials, and are created in a temporary directory outside the repository.
+SECRETS_DIR="$(mktemp -d)"
+for secret in DUMMYJSON_USERNAME DUMMYJSON_PASSWORD; do
+  printf 'placeholder' > "${SECRETS_DIR}/${secret}"
+done
+chmod -R a+rX "${SECRETS_DIR}"
+SECRETS_MOUNT="${SECRETS_DIR}"
+command -v cygpath >/dev/null 2>&1 && SECRETS_MOUNT="$(cygpath -m "${SECRETS_DIR}")"
+
+MSYS_NO_PATHCONV=1 exec docker run --rm --name "${NAME}" \
+  -v "${SECRETS_MOUNT}:/etc/camunda/secrets:ro" \
+  -e CAMUNDA_SECRETS_STORES_FILE_DEFAULT_PATH=/etc/camunda/secrets \
   -p 26500:26500 \
   -p 8080:8080 \
   -p 9600:9600 \
